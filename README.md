@@ -29,7 +29,8 @@ LaundryLoop creates a **digital layer around existing washing machines**.
 The washing machines themselves do not need Wi-Fi, Bluetooth, or any hardware modifications.
 
 For example:
-'''text
+
+```text
 ----------------------------
 | Washer 03, Grace Hall    |
 | [QR CODE]                |    
