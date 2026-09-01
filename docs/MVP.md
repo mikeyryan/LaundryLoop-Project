@@ -1,13 +1,5 @@
 # 🚀 LaundryLoop MVP
 
-## What is an MVP?
-
-MVP stands for Minimum Viable Product.
-
-The goal is not to build every possible LaundryLoop feature.
-
-The goal is to build the smallest version capable of testing whether the core idea works.
-
 ---
 
 # Core Hypothesis
@@ -148,7 +140,7 @@ These features can be considered after validating the basic system.
 
 # MVP Success Criteria
 
-The MVP should help answer:
+This MVP should help answer:
 
 1. Do students scan the QR codes?
 2. Do students start sessions correctly?
@@ -159,10 +151,3 @@ The MVP should help answer:
 
 ---
 
-# MVP Philosophy
-
-> Build → Test → Measure → Learn → Improve
-
-Do not assume LaundryLoop works.
-
-Test whether it works.
