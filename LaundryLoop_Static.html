@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+        <title> Laundry Loop </title>
+        <link rel = "stylesheet" href = "LaundryLoop-Static.css">
+    </head>
+
+    <link rel="stylesheet" href="LaundryLoop-Static.css">
+</head>
+
+<body>
+  <main class="page">
+    <!-- header! -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="9" cy="12" r="5.4" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="15" cy="12" r="5.4" stroke="#ef334f" stroke-width="2.2"/>
+            <path d="M9.1 9.2c1.25-1.15 2.65-1.15 3.9 0"
+                  stroke="#ef334f" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">LaundryLoop</div>
+      </div>
+
+      <div class="location">North Dorm · Laundry Room A</div>
+    </header>
+
+    <!-- availability dashboard -->
+    <section class="dashboard">
+      <article class="summary card">
+        <p class="eyebrow">Live room status</p>
+        <h1>Know before you go.</h1>
+        <p class="intro">
+          See what's open, scan a machine, and get back to your day.
+          LaundryLoop keeps the timing simple.
+        </p>
+
+        <div class="stats">
+          <div class="stat"><strong>3</strong><span>available</span></div>
+          <div class="stat"><strong>2</strong><span>in use</span></div>
+          <div class="stat"><strong>1</strong><span>finished</span></div>
+        </div>
+      </article>
+
+      <article class="activity card">
+        <div>
+          <p>Room activity</p>
+          <h2>Moderate right now</h2>
+        </div>
+
+        <div>
+          <div class="bars" aria-hidden="true">
+            <span style="height: 25%"></span>
+            <span style="height: 43%"></span>
+            <span style="height: 35%"></span>
+            <span style="height: 68%"></span>
+            <span style="height: 84%"></span>
+            <span style="height: 55%"></span>
+            <span style="height: 38%"></span>
+          </div>
+          <div class="activity-note">Best chance: after 7:30 PM</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Static example of the website -->
+    <section class="session">
+      <div class="session-heading">
+        <div>
+          <div class="session-label">Cycle in progress</div>
+          <h2>Washer 01</h2>
+        </div>
+        <div class="countdown">18:24</div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+
+      <div class="session-details">
+        <span>42% complete</span>
+        <span>Estimated finish 7:18 PM</span>
+      </div>
+    </section>
+
+    <!-- machine cards and detail panels -->
+    <section class="main-content">
+      <div class="machines-panel card">
+        <div class="section-heading">
+          <div>
+            <h2>Machine availability</h2>
+            <p>A visual overview of the laundry room.</p>
+          </div>
+
+          <div class="legend">
+            <span class="available-color">Available</span>
+            <span class="busy-color">In use</span>
+            <span class="finished-color">Finished</span>
+          </div>
+        </div>
+
+        <div class="machine-group">
+          <div class="machine-type">Washers</div>
+          <div class="machine-grid">
+            <article class="machine available selected">
+              <div class="machine-top">
+                <div class="machine-icon">W</div>
+                <div class="status-dot"></div>
+              </div>
+              <h3 class="machine-name">Washer 01</h3>
+              <p class="machine-status">Available</p>
+            </article>
+
+            <article class="machine busy">
+              <div class="machine-top">
+                <div class="machine-icon">W</div>
+                <div class="status-dot"></div>
+              </div>
+              <h3 class="machine-name">Washer 02</h3>
+              <p class="machine-status">18 min remaining</p>
+            </article>
+
+            <article class="machine available">
+              <div class="machine-top">
+                <div class="machine-icon">W</div>
+                <div class="status-dot"></div>
+              </div>
+              <h3 class="machine-name">Washer 03</h3>
+              <p class="machine-status">Available</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="machine-group">
+          <div class="machine-type">Dryers</div>
+          <div class="machine-grid">
+            <article class="machine finished">
+              <div class="machine-top">
+                <div class="machine-icon">D</div>
+                <div class="status-dot"></div>
+              </div>
+              <h3 class="machine-name">Dryer 01</h3>
+              <p class="machine-status">Estimated finished</p>
+            </article>
+
+            <article class="machine busy">
+              <div class="machine-top">
+                <div class="machine-icon">D</div>
+                <div class="status-dot"></div>
+              </div>
+              <h3 class="machine-name">Dryer 02</h3>
+              <p class="machine-status">32 min remaining</p>
+            </article>
+
+            <article class="machine available">
+              <div class="machine-top">
+                <div class="machine-icon">D</div>
+                <div class="status-dot"></div>
+              </div>
+              <h3 class="machine-name">Dryer 03</h3>
+              <p class="machine-status">Available</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <aside class="details-panel card">
+        <div class="detail-top">
+          <h2>Washer 01</h2>
+          <span class="status-label">Available</span>
+        </div>
+
+        <p class="detail-description">Standard capacity · Ground floor</p>
+
+        <div class="detail-box">
+          <span>Current status</span>
+          <strong>Ready to use</strong>
+        </div>
+
+        <p class="cycle-title">Example cycle lengths</p>
+        <div class="cycles">
+          <div class="cycle">30 min</div>
+          <div class="cycle selected-cycle">45 min</div>
+          <div class="cycle">60 min</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- qr code workflow -->
+    <section class="qr-section card">
+      <div class="qr-layout">
+        <div class="qr-sticker">
+          <div class="fake-qr" aria-hidden="true"></div>
+          <strong>Washer 01</strong>
+          <span>Scan to view laundryloop.app/w01</span>
+        </div>
+
+        <div class="qr-copy">
+          <p class="eyebrow">Works with older machines</p>
+          <h2>A QR sticker connects each machine to its timer.</h2>
+          <p>
+            No machine retrofit is required. The student supplies the estimated
+            cycle time, so the layout works with equipment that is not online.
+          </p>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-number">1</div>
+              <strong>Load the machine</strong>
+              <span>Add clothes and choose the settings.</span>
+            </div>
+
+            <div class="step">
+              <div class="step-number">2</div>
+              <strong>Scan its QR code</strong>
+              <span>Open that machine's page.</span>
+            </div>
+
+            <div class="step">
+              <div class="step-number">3</div>
+              <strong>View the timer</strong>
+              <span>See the estimated finishing time.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+</html>
