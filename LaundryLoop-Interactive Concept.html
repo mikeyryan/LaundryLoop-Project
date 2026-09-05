@@ -51,6 +51,46 @@
             </div>
         </div>
         ::after
+    </div>
+    <aside class = "activity" aria-label="Laundry room activity">
+        <div>
+            <p>Room activity</p>
+            <h2>Moderate right now</h2>
+        </div>
+        <div>
+            <div class = "activity-bars" aria-hidden = "true">
+                <span style = "height:25%"></span>
+                <span style = "height:43%"></span>
+                <span style = "height:35%"></span>
+                <span style = "height:68%"></span>
+                <span style = "height:84%"></span>
+                <span style = "height:55%"></span>
+                <span style = "height:38%"></span>
+            </div>
+            <div class = "activity-note">
+                <i class = "pulse"></i>
+                "Best chance: after 7:30 PM"
+            </div>
+        </div>
+    </aside>
+        </section>
+        <section class = "active-session" id="activity-session" aria-live="polite" hidden>
+            <div class = "session-top">
+                <div>
+                    <div class = "session-kicker" id = "session-status">Cycle in progress...</div>
+                    <h2 id = "session-machine">Washer 01</h2>
+                </div>
+                <div class = "countdown" id = "countdown">30:00</div>
+            </div>
+            <div class = "progress" role = "progressbar" aria-label="Cycle progress" aria-valuemin="0"
+            aria-valuemax = "100" aria-valuenow = "0">
+            <div class = "progress-bar" id="progress-bar"></div>
+        </div>
+        <div class = "session-meta">
+            <span id = "progress-copy">Just started</span>
+            <span id = "session-finish">Estimated finish -</span>
+        </div>
+        
         </section>
 
     </main>
