@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151517">
+  <meta name="description" content="A mobile-first laundry room companion for high-school dorm life.">
+  <title>LaundryLoop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#machines">Skip to machines</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="LaundryLoop home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      <span>LaundryLoop</span>
+    </a>
+    <div class="room-label">
+      <span class="room-dot" aria-hidden="true"></span>
+      North Dorm · Room A
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="demo-notice">
+      <strong>Prototype mode</strong>
+      <span>This demo saves changes only on this device.</span>
+    </div>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy surface">
+        <p class="eyebrow">Laundry room status</p>
+        <h1 id="page-title">Know before you go.</h1>
+        <p class="hero-description">Check availability before walking downstairs, start a timer at the machine, and keep track of your load without sharing personal information.</p>
+        <div class="stats" aria-live="polite">
+          <div><strong id="available-count">0</strong><span>available</span></div>
+          <div><strong id="busy-count">0</strong><span>in use</span></div>
+          <div><strong id="attention-count">0</strong><span>need attention</span></div>
+        </div>
+      </div>
+
+      <aside class="room-card surface" aria-labelledby="room-activity-title">
+        <div>
+          <p>Room activity</p>
+          <h2 id="room-activity-title">Moderate right now</h2>
+        </div>
+        <div class="activity-bars" aria-hidden="true">
+          <i style="height:28%"></i><i style="height:46%"></i><i style="height:35%"></i>
+          <i style="height:72%"></i><i style="height:86%"></i><i style="height:58%"></i><i style="height:40%"></i>
+        </div>
+        <p class="room-tip" id="room-tip">Best chance: after 7:30 PM</p>
+      </aside>
+    </section>
+
+    <section class="quiet-hours" id="quiet-hours" aria-live="polite">
+      <div class="quiet-icon" aria-hidden="true">☾</div>
+      <div>
+        <strong id="quiet-title">Dorm quiet hours: 10 PM–7 AM</strong>
+        <p id="quiet-copy">Please avoid starting a loud cycle close to quiet hours.</p>
+      </div>
+    </section>
+
+    <section class="active-session" id="active-session" hidden aria-live="polite">
+      <div class="session-heading">
+        <div>
+          <p class="session-kicker" id="session-state">Your cycle is running</p>
+          <h2 id="session-machine">Washer 01</h2>
+        </div>
+        <div class="countdown" id="countdown">30:00</div>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Cycle progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progress-fill"></span>
+      </div>
+      <div class="session-meta">
+        <span id="progress-text">Just started</span>
+        <span id="finish-time">Estimated finish</span>
+      </div>
+      <div class="session-actions">
+        <button class="button button-on-dark" id="finish-demo" type="button">Finish demo cycle</button>
+        <button class="button button-light" id="collect-load" type="button" hidden>Mark as collected</button>
+      </div>
+    </section>
+
+    <section class="machine-workspace" id="machines" aria-labelledby="machines-title">
+      <div class="machine-panel surface">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">North Dorm · Room A</p>
+            <h2 id="machines-title">Choose a machine</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filter machines">
+            <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter" data-filter="washer" aria-pressed="false">Washers</button>
+            <button type="button" class="filter" data-filter="dryer" aria-pressed="false">Dryers</button>
+          </div>
+        </div>
+        <div class="legend" aria-label="Machine status legend">
+          <span><i class="dot available"></i>Available</span>
+          <span><i class="dot busy"></i>In use</span>
+          <span><i class="dot finished"></i>Finished</span>
+          <span><i class="dot issue"></i>Issue</span>
+        </div>
+        <div class="machine-grid" id="machine-grid" aria-live="polite"></div>
+      </div>
+
+      <aside class="detail-panel surface" id="detail-panel" aria-labelledby="detail-title">
+        <div class="detail-empty" id="detail-empty">
+          <div class="empty-machine" aria-hidden="true"><i></i></div>
+          <h2 id="detail-title">Select a machine</h2>
+          <p>Its status and available actions will appear here.</p>
+        </div>
+
+        <div class="detail-content" id="detail-content" hidden>
+          <div class="detail-heading">
+            <div>
+              <p class="eyebrow" id="detail-type">Washer</p>
+              <h2 id="detail-name">Washer 01</h2>
+            </div>
+            <span class="status-pill" id="detail-status">Available</span>
+          </div>
+          <p class="detail-location" id="detail-location">Standard capacity · Ground floor</p>
+
+          <div class="status-box">
+            <span id="status-label">Current status</span>
+            <strong id="status-value">Ready to use</strong>
+          </div>
+
+          <div id="available-actions">
+            <label class="field-label" for="cycle-length">Estimated cycle length</label>
+            <select id="cycle-length" class="select">
+              <option value="30">30 minutes · Quick</option>
+              <option value="45" selected>45 minutes · Normal</option>
+              <option value="60">60 minutes · Heavy</option>
+            </select>
+            <button class="button button-primary button-full" id="start-session" type="button">Start laundry session</button>
+          </div>
+
+          <div id="busy-actions" hidden>
+            <button class="button button-secondary button-full" id="watch-machine" type="button">Notify me when available</button>
+          </div>
+
+          <div id="finished-actions" hidden>
+            <p class="help-text">A finished load may still be inside. Follow your dorm's collection policy.</p>
+          </div>
+
+          <div id="issue-actions" hidden>
+            <p class="help-text">This machine has been marked unavailable. Dorm staff should check it before use.</p>
+          </div>
+
+          <button class="text-button" id="report-issue" type="button">Report a machine problem</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="dorm-tools" aria-labelledby="tools-title">
+      <div class="tools-heading">
+        <p class="eyebrow">Built for boarding life</p>
+        <h2 id="tools-title">Small details that prevent laundry-room chaos.</h2>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card surface">
+          <span class="tool-number">01</span>
+          <h3>Scan the machine</h3>
+          <p>Each QR label opens the correct machine directly. Try a link such as <code>?machine=W03</code>.</p>
+        </article>
+        <article class="tool-card surface">
+          <span class="tool-number">02</span>
+          <h3>Private by default</h3>
+          <p>No student names are displayed. A session belongs only to the device that started it.</p>
+        </article>
+        <article class="tool-card surface">
+          <span class="tool-number">03</span>
+          <h3>Respect the dorm</h3>
+          <p>Quiet-hour guidance, collection reminders, and issue reporting keep shared spaces usable.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="issue-dialog" aria-labelledby="issue-title">
+    <form method="dialog" id="issue-form">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">Machine report</p>
+          <h2 id="issue-title">What went wrong?</h2>
+        </div>
+        <button class="close-button" value="cancel" aria-label="Close report">×</button>
+      </div>
+      <label class="field-label" for="issue-type">Problem</label>
+      <select class="select" id="issue-type" required>
+        <option value="">Choose one</option>
+        <option>Machine will not start</option>
+        <option>Water leak</option>
+        <option>Door will not open</option>
+        <option>Unusual noise or smell</option>
+        <option>QR label is damaged</option>
+        <option>Other problem</option>
+      </select>
+      <label class="field-label" for="issue-note">Short note (optional)</label>
+      <textarea class="textarea" id="issue-note" maxlength="160" placeholder="Do not include student names."></textarea>
+      <div class="safety-note"><strong>Urgent safety issue?</strong> Stop using the machine and tell dorm staff immediately.</div>
+      <button class="button button-primary button-full" value="default" type="submit">Save report</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
