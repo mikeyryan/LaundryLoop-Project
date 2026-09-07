@@ -30,3 +30,14 @@ Before a real dorm pilot, replace the local data layer with a school-approved ba
 QR stickers should link to each machine's public URL, for example:
 `https://tps.example/laundry?machine=W03`
 
+## Next Step
+For Prototype02, I will be adding unique and signed QR codes - one per washer or dryer
+- QR links open the corresponding machine automatically
+- Invalid or modified QR tokens are rejected
+- A shared machine status stored in central SQLite database using JavaScript
+- A variety of sessions belongs anonymously to student's device
+- A live countdown and shared availability updates
+- An individual completion notificiation while the site remains open.
+- A built-in camera scanner with pasted-link fallback.
+- Printing some printable QR label sheets and see if it works
+- Machine issue reporting
