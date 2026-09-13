@@ -28,12 +28,7 @@ LaundryLoop is designed to help resolve both the problems.
 LaundryLoop creates a **digital layer around existing washing machines**. 
 The washing machines themselves do not need Wi-Fi, Bluetooth, or any hardware modifications.
 
-For example:
+---
+## Modification Notice
 
-```text
-----------------------------
-| Washer 03, Grace Hall    |
-| [QR CODE]                |    
-|Scan to start your laundry|
-|--------------------------|
-
+Throughout the development of this personal project, prototypes will be made and version will be added. Each of the version and prototypes will be labeled with folders that contains the source code. 
