@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5121b">
+  <meta name="description" content="LaundryLoop dorm laundry timer pilot.">
+  <title>LaundryLoop Pilot</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b5121b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='17' r='3' fill='white'/%3E%3Ccircle cx='10' cy='7' r='1.5' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="LaundryLoop home">
+      <span class="brand-mark" aria-hidden="true"><i></i></span>
+      <span>Laundry<span>Loop</span></span>
+    </a>
+    <span class="pilot-badge">Student pilot</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">North Dorm · 3 floors</p>
+        <h1>Start your laundry timer.</h1>
+        <p>Pick whichever option is easier at the machine.</p>
+      </div>
+      <div class="start-options" aria-label="Ways to start">
+        <button class="option-card primary" id="scan-option" type="button">
+          <span class="option-icon" aria-hidden="true">⌗</span>
+          <span><strong>Scan machine QR</strong><small>Use the label on the washer or dryer</small></span>
+        </button>
+        <button class="option-card" id="manual-option" type="button">
+          <span class="option-icon" aria-hidden="true">01</span>
+          <span><strong>Choose manually</strong><small>Select a floor and machine below</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="session-list" id="session-list" hidden aria-label="Your active loads" aria-live="polite"></section>
+
+    <section class="workspace" id="machines">
+      <div class="machine-panel panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Manual start</p>
+            <h2>Choose a machine</h2>
+          </div>
+          <label>Floor
+            <select id="floor-filter">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </label>
+        </div>
+        <div class="machine-grid" id="machine-grid"></div>
+      </div>
+
+      <aside class="detail-panel panel" id="detail-panel">
+        <div id="empty-detail" class="empty-detail">
+          <span class="empty-drum" aria-hidden="true"></span>
+          <h2>Select a machine</h2>
+          <p>Choose one of the four machines on your floor.</p>
+        </div>
+        <div id="machine-detail" hidden>
+          <div class="detail-top">
+            <span class="machine-letter" id="detail-letter">W</span>
+            <span class="status" id="detail-status"><i></i> Available</span>
+          </div>
+          <p class="eyebrow" id="detail-type">Washer</p>
+          <h2 id="detail-name">Washer 01</h2>
+          <p id="detail-location">Floor 1 · Standard capacity</p>
+
+          <label class="cycle-label" for="cycle-length">Cycle length</label>
+          <div class="cycle-options" id="cycle-options">
+            <button type="button" data-minutes="30" class="is-selected">30 min</button>
+            <button type="button" data-minutes="45">45 min</button>
+            <button type="button" data-minutes="60">60 min</button>
+          </div>
+          <button class="start-button" id="manual-start" type="button">Start manually</button>
+          <p class="privacy-note">Maximum two active machines per device. Pilot timers stay on this device.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="scanner-dialog">
+    <div class="dialog-head">
+      <div><p class="eyebrow">QR start</p><h2>Scan a machine</h2></div>
+      <button class="close-button" id="close-scanner" type="button" aria-label="Close scanner">×</button>
+    </div>
+    <video id="scanner-video" playsinline muted></video>
+    <p class="scanner-status" id="scanner-status">Point the camera at a LaundryLoop label.</p>
+    <p class="scanner-help">If scanning is unavailable, use your phone’s regular Camera app. The QR code will open the correct machine here.</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
